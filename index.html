@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Guia Pedagógico Interativo | Educação Não Sexista – UESPI</title>
   <meta name="description" content="Guia Pedagógico Interativo do projeto Educação Não Sexista: Itinerários Rumo à Equidade, em Consonância com a Lei nº 14.986/2024 (UESPI - Floriano/PI)." />
   <meta name="theme-color" content="#0B0F7A" />
@@ -17,7 +17,6 @@
       --lavender: #C19EF7;
       --lavender-bg: #F4EEFD;
       --rose-bg: #FBEFF4;
-      --gray-arc: #9BA3AE;
       --bg: #FAF8FC;
       --white: #FFFFFF;
       --text: #1F2430;
@@ -31,10 +30,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -42,52 +38,43 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    .skip-link {
-      position: absolute;
-      top: -40px;
-      left: 10px;
-      background: var(--navy);
-      color: var(--white);
-      padding: 8px 14px;
-      border-radius: 6px;
-      z-index: 1000;
-      text-decoration: none;
-    }
-    .skip-link:focus { top: 10px; }
-
-    /* Cabeçalho com Logomarca em Destaque */
+    /* Cabeçalho */
     header {
       background: var(--white);
       color: var(--navy);
-      position: relative;
-      z-index: 900;
       border-bottom: 3px solid var(--rose);
       box-shadow: 0 4px 16px rgba(11, 15, 122, 0.08);
+      position: relative;
+      z-index: 900;
     }
 
     .nav-container {
       max-width: 1140px;
       margin: 0 auto;
-      padding: 1rem 1.25rem;
+      padding: 0.9rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 1.2rem;
+      gap: 1rem;
     }
 
     .brand-wrapper {
       display: flex;
       align-items: center;
-      gap: 1.1rem;
+      gap: 1rem;
       text-decoration: none;
       color: inherit;
+      cursor: pointer;
     }
 
     .brand-logo {
-      height: 100px;
+      height: 88px;
       width: auto;
       object-fit: contain;
       display: block;
@@ -99,53 +86,87 @@
       flex-direction: column;
     }
     .brand strong {
-      font-size: 1.6rem;
+      font-size: 1.45rem;
       color: var(--navy);
-      letter-spacing: 0.2px;
       line-height: 1.2;
     }
     .brand span {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: var(--rose);
       font-weight: 600;
-      margin-top: 0.2rem;
+      margin-top: 0.15rem;
     }
 
-    nav ul {
+    /* Menu Superior (Computador) */
+    .desktop-nav ul {
       list-style: none;
       display: flex;
       flex-wrap: wrap;
       gap: 0.35rem;
     }
 
-    nav a {
+    .desktop-nav button {
+      background: transparent;
+      border: none;
       color: var(--navy);
-      text-decoration: none;
       font-size: 0.9rem;
       font-weight: 700;
-      padding: 0.45rem 0.75rem;
-      border-radius: 8px;
-      transition: background 0.2s, color 0.2s;
+      padding: 0.5rem 0.85rem;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
     }
 
-    nav a:hover, nav a:focus {
+    .desktop-nav button:hover {
       background: var(--lavender-bg);
       color: var(--purple);
     }
 
-    /* Hero */
+    .desktop-nav button.active {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* Sistema de Páginas (Views) */
+    main {
+      flex: 1;
+      width: 100%;
+    }
+
+    .page-view {
+      display: none;
+      animation: pageFade 0.25s ease-out;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 2.5rem;
+    }
+
+    /* Hero (Página Inicial) */
     .hero {
       background: linear-gradient(135deg, var(--navy) 0%, #3E2784 55%, var(--rose) 100%);
       color: var(--white);
-      padding: 4rem 1.25rem 3.5rem;
+      padding: 2.8rem 1.25rem 2.6rem;
     }
 
     .hero-inner {
       max-width: 1140px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 2.5rem;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 2rem;
       align-items: center;
     }
 
@@ -154,87 +175,55 @@
       background: rgba(255, 255, 255, 0.18);
       border: 1px solid var(--lavender);
       color: var(--white);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      padding: 0.35rem 0.85rem;
+      padding: 0.3rem 0.8rem;
       border-radius: 999px;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
 
     .hero h1 {
-      font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+      font-size: clamp(1.7rem, 3.2vw, 2.55rem);
       line-height: 1.2;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
 
     .hero p {
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: #F3EEF9;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.3rem;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.8rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.75rem 1.3rem;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.15s, opacity 0.2s;
-    }
-    .btn:hover { transform: translateY(-2px); }
-
-    .btn-primary {
-      background: var(--rose);
-      color: var(--white);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--white);
-      border: 2px solid rgba(255, 255, 255, 0.8);
-    }
-
-    .btn-secondary {
-      background: var(--navy);
-      color: var(--white);
+      gap: 0.75rem;
     }
 
     .hero-card {
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(193, 158, 247, 0.4);
       backdrop-filter: blur(6px);
-      padding: 1.5rem;
+      padding: 1.35rem;
       border-radius: var(--radius);
     }
 
     .hero-card h2 {
-      font-size: 1.1rem;
-      margin-bottom: 0.75rem;
+      font-size: 1.05rem;
+      margin-bottom: 0.65rem;
       color: #EAD8FF;
     }
 
     .hero-card ul {
       list-style: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .hero-card li {
-      margin-bottom: 0.55rem;
-      padding-left: 1.2rem;
+      margin-bottom: 0.45rem;
+      padding-left: 1.15rem;
       position: relative;
     }
     .hero-card li::before {
@@ -244,26 +233,109 @@
       color: var(--lavender);
     }
 
-    /* Seções */
-    main {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 2.5rem 1.25rem 4rem;
+    /* Grade de Atalhos estilo App (Página Inicial) */
+    .app-grid-title {
+      font-size: 1.25rem;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
-    section {
-      margin-bottom: 4rem;
-      scroll-margin-top: 24px;
+    .app-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
     }
 
+    .app-tile {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-family: inherit;
+    }
+
+    .app-tile:hover, .app-tile:active {
+      transform: translateY(-3px);
+      border-color: var(--purple);
+      box-shadow: 0 10px 24px rgba(126, 76, 224, 0.14);
+    }
+
+    .app-tile-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .tile-rose { background: var(--rose-bg); }
+    .tile-purple { background: var(--lavender-bg); }
+    .tile-navy { background: #E8EAF8; }
+
+    .app-tile strong {
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+
+    .app-tile span {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .app-tile-arrow {
+      margin-top: auto;
+      padding-top: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--rose);
+    }
+
+    /* Botões Gerais */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary { background: var(--rose); color: var(--white); }
+    .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255, 255, 255, 0.8); }
+    .btn-secondary { background: var(--navy); color: var(--white); }
+    .btn-soft { background: var(--lavender-bg); color: var(--navy); border: 1px solid var(--lavender); }
+
+    /* Cabeçalho de Seção */
     .section-header {
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.6rem;
       border-left: 5px solid var(--purple);
       padding-left: 1rem;
     }
 
     .section-header .eyebrow {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.9px;
@@ -271,7 +343,7 @@
     }
 
     .section-header h2 {
-      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      font-size: clamp(1.38rem, 2.5vw, 1.9rem);
       color: var(--navy);
       margin-top: 0.2rem;
     }
@@ -280,90 +352,79 @@
       color: var(--muted);
       margin-top: 0.35rem;
       max-width: 780px;
+      font-size: 0.95rem;
     }
 
-    /* Grid e Cards */
+    /* Grids e Cards */
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.15rem;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
     }
 
     .card {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.4rem;
+      padding: 1.35rem;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .card h3 {
-      color: var(--navy);
-      font-size: 1.12rem;
-      margin-bottom: 0.55rem;
-    }
-
-    .card p {
-      font-size: 0.94rem;
-      color: var(--muted);
-      margin-bottom: 0.8rem;
-    }
+    .card h3 { color: var(--navy); font-size: 1.08rem; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 0.75rem; }
 
     .tag {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 0.25rem 0.65rem;
       border-radius: 999px;
-      margin-bottom: 0.7rem;
+      margin-bottom: 0.65rem;
       width: fit-content;
     }
 
     .tag-purple { background: var(--lavender-bg); color: var(--purple); }
     .tag-rose { background: var(--rose-bg); color: var(--rose); }
     .tag-navy { background: #E8EAF8; color: var(--navy); }
-    .tag-gray { background: #F1F3F5; color: #475467; }
 
-    /* Box de destaque legal */
     .law-box {
       background: var(--white);
       border: 2px solid var(--purple);
       border-radius: var(--radius);
-      padding: 1.5rem;
-      margin-bottom: 1.8rem;
+      padding: 1.4rem;
+      margin-bottom: 1.5rem;
       box-shadow: var(--shadow);
     }
 
-    .law-box h3 {
-      color: var(--rose);
-      margin-bottom: 0.5rem;
-    }
+    .law-box h3 { color: var(--rose); margin-bottom: 0.45rem; }
 
-    /* Abas Interativas (Matriz Interseccional) */
+    /* Abas Interativas (Matriz) */
     .tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 1.2rem;
+      gap: 0.55rem;
+      margin-bottom: 1.1rem;
     }
 
     .tab-btn {
       background: var(--white);
       color: var(--navy);
       border: 2px solid var(--navy);
-      padding: 0.6rem 1.1rem;
+      padding: 0.55rem 1rem;
       border-radius: 10px;
       font-weight: 700;
+      font-size: 0.88rem;
       cursor: pointer;
+      font-family: inherit;
       transition: all 0.2s;
     }
 
@@ -377,39 +438,31 @@
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.6rem;
+      padding: 1.4rem;
       box-shadow: var(--shadow);
     }
 
-    .tab-panel.active {
-      display: block;
-      animation: fadeIn 0.25s ease-in;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .tab-panel.active { display: block; }
 
     .matrix-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
       margin-top: 1rem;
     }
 
     .matrix-item {
       background: var(--bg);
       border-left: 4px solid var(--purple);
-      padding: 1rem;
+      padding: 0.95rem;
       border-radius: 8px;
+      font-size: 0.91rem;
     }
 
     .matrix-item strong {
       display: block;
       color: var(--rose);
-      margin-bottom: 0.35rem;
-      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
     }
 
     /* Filtros Eixo 4 */
@@ -418,26 +471,22 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.8rem;
-      margin-bottom: 1.4rem;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
     }
 
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
     .filter-btn {
       background: var(--white);
       border: 1.5px solid var(--rose);
       color: var(--rose);
-      padding: 0.45rem 0.9rem;
+      padding: 0.42rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
+      font-family: inherit;
     }
 
     .filter-btn.active, .filter-btn:hover {
@@ -448,88 +497,71 @@
     .plan-card.hidden { display: none; }
 
     .plan-details {
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       background: var(--bg);
-      padding: 0.85rem;
+      padding: 0.8rem;
       border-radius: 8px;
-      margin: 0.7rem 0 1rem;
+      margin: 0.65rem 0 0.8rem;
       border-left: 3px solid var(--lavender);
     }
 
-    .plan-details p {
-      margin-bottom: 0.35rem;
-      color: var(--text);
-    }
+    .plan-details p { margin-bottom: 0.3rem; color: var(--text); }
 
-    /* Critérios Eixo 7 */
     .criteria-box {
       background: var(--rose-bg);
       border-left: 5px solid var(--rose);
-      padding: 1.3rem;
+      padding: 1.25rem;
       border-radius: var(--radius);
-      margin-top: 1.6rem;
+      margin-top: 1.5rem;
     }
 
-    .criteria-box h3 {
-      color: var(--rose);
-      margin-bottom: 0.5rem;
-    }
+    .criteria-box h3 { color: var(--rose); margin-bottom: 0.45rem; }
+    .criteria-box ul { padding-left: 1.2rem; font-size: 0.92rem; }
 
-    .criteria-box ul {
-      padding-left: 1.2rem;
-      font-size: 0.93rem;
-    }
-
-    /* Quiz / Autodiagnóstico */
+    /* Quiz */
     .quiz-box {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.6rem;
+      padding: 1.4rem;
       box-shadow: var(--shadow);
     }
 
     .quiz-item {
       display: flex;
       align-items: flex-start;
-      gap: 0.8rem;
-      padding: 0.85rem;
+      gap: 0.75rem;
+      padding: 0.8rem 0.4rem;
       border-bottom: 1px solid var(--border);
     }
 
     .quiz-item:last-of-type { border-bottom: none; }
-
     .quiz-item input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      margin-top: 0.2rem;
+      width: 22px;
+      height: 22px;
+      margin-top: 0.15rem;
       accent-color: var(--purple);
+      flex-shrink: 0;
       cursor: pointer;
     }
-
-    .quiz-item label {
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
+    .quiz-item label { cursor: pointer; font-size: 0.94rem; }
 
     .quiz-result {
-      margin-top: 1.2rem;
-      padding: 1.2rem;
+      margin-top: 1.1rem;
+      padding: 1.1rem;
       border-radius: 10px;
       display: none;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
     }
-
     .quiz-result.show { display: block; }
 
-    /* Acordeão (Itinerários Abertos) */
+    /* Acordeão */
     details {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1rem 1.25rem;
-      margin-bottom: 0.8rem;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 0.75rem;
     }
 
     summary {
@@ -540,495 +572,717 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 0.95rem;
     }
 
-    summary::after {
-      content: "+";
-      font-size: 1.3rem;
-      color: var(--purple);
-      font-weight: 700;
-    }
-
+    summary::after { content: "+"; font-size: 1.25rem; color: var(--purple); font-weight: 700; }
     details[open] summary::after { content: "−"; }
+    details p { margin-top: 0.65rem; font-size: 0.9rem; color: var(--muted); }
 
-    details p, details ul {
-      margin-top: 0.7rem;
-      font-size: 0.92rem;
-      color: var(--muted);
+    /* Navegação Anterior / Próxima no rodapé de cada página */
+    .page-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 2.2rem;
+      padding-top: 1.3rem;
+      border-top: 1px solid var(--border);
     }
-    details ul { padding-left: 1.2rem; }
 
-    /* Rodapé */
-    footer {
+    /* Bloco Institucional e Licença (dentro da aba Mais e no rodapé desktop) */
+    .credits-card {
       background: var(--navy);
       color: #E5E7EB;
-      padding: 3rem 1.25rem;
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      margin-top: 2rem;
       border-top: 4px solid var(--purple);
     }
 
-    .footer-inner {
-      max-width: 1140px;
-      margin: 0 auto;
+    .credits-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.6rem;
     }
 
-    footer h3 {
-      color: var(--lavender);
-      margin-bottom: 0.7rem;
-      font-size: 1.05rem;
+    .credits-card h3 { color: var(--lavender); margin-bottom: 0.6rem; font-size: 1rem; }
+    .credits-card p, .credits-card li { font-size: 0.85rem; margin-bottom: 0.35rem; }
+    .credits-card ul { list-style: none; }
+
+    .footer-legal {
+      margin-top: 1.8rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(193, 158, 247, 0.28);
+      text-align: center;
+      font-size: 0.81rem;
+      color: #D1D5DB;
     }
 
-    footer p, footer li {
-      font-size: 0.86rem;
-      margin-bottom: 0.4rem;
+    .footer-legal a { color: var(--lavender); text-decoration: underline; }
+
+    .cc-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(193, 158, 247, 0.45);
+      color: var(--white);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.6rem;
     }
 
-    footer ul {
-      list-style: none;
+    .initiative-sign {
+      margin-top: 0.6rem;
+      font-weight: 600;
+      color: #F3EEF9;
     }
 
-    /* Responsividade (Celulares e Tablets) */
+    /* Barra de Navegação Inferior (Estilo Aplicativo no Celular) */
+    .bottom-nav {
+      display: none;
+    }
+
     @media (max-width: 820px) {
-      .hero-inner { grid-template-columns: 1fr; }
+      body {
+        padding-bottom: 74px; /* Espaço para a barra fixa inferior */
+      }
+
+      .desktop-nav {
+        display: none;
+      }
+
       .nav-container {
-        padding: 0.85rem 1rem;
-        gap: 0.9rem;
+        padding: 0.7rem 1rem;
       }
-      .brand-wrapper {
-        gap: 0.8rem;
-      }
+
       .brand-logo {
-        height: 72px;
+        height: 62px;
       }
+
       .brand strong {
-        font-size: 1.2rem;
+        font-size: 1.12rem;
       }
+
       .brand span {
-        font-size: 0.8rem;
+        font-size: 0.76rem;
       }
-      nav ul {
-        gap: 0.25rem;
+
+      .hero {
+        padding: 1.8rem 1rem 2rem;
       }
-      nav a {
-        font-size: 0.84rem;
-        padding: 0.35rem 0.6rem;
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 1.3rem;
+      }
+
+      .page-container {
+        padding: 1.35rem 1rem 1.8rem;
+      }
+
+      .bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        border-top: 2px solid var(--border);
+        box-shadow: 0 -4px 18px rgba(11, 15, 122, 0.1);
+        z-index: 1000;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+
+      .bottom-nav button {
+        background: transparent;
+        border: none;
+        padding: 0.5rem 0.15rem 0.45rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.18rem;
+        color: var(--muted);
+        font-size: 0.68rem;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: inherit;
+        position: relative;
+      }
+
+      .bottom-nav button .nav-ico {
+        font-size: 1.2rem;
+        line-height: 1;
+      }
+
+      .bottom-nav button.active {
+        color: var(--navy);
+      }
+
+      .bottom-nav button.active::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 18%;
+        right: 18%;
+        height: 3px;
+        background: var(--rose);
+        border-radius: 0 0 4px 4px;
       }
     }
 
-    /* Impressão / Salvar em PDF */
     @media print {
-      header nav, .hero-actions, .filter-bar, .quiz-box button, details summary::after {
+      .desktop-nav, .bottom-nav, .hero-actions, .filter-bar, .page-pager, .quiz-box button {
         display: none !important;
       }
-      body { background: #FFFFFF; color: #000000; }
+      body { padding-bottom: 0; background: #FFFFFF; color: #000000; }
       .card, .law-box, .tab-panel { box-shadow: none; border: 1px solid #CCC; break-inside: avoid; }
     }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
 
+  <!-- CABEÇALHO -->
   <header>
     <div class="nav-container">
-      <a href="#" class="brand-wrapper">
+      <div class="brand-wrapper" onclick="goToPage('home')" role="button" tabindex="0" aria-label="Ir para o início">
         <img src="logo.png" alt="Logomarca do Projeto de Extensão Educação Não Sexista" class="brand-logo" />
         <div class="brand">
           <strong>Educação Não Sexista | Guia Interativo</strong>
           <span>UESPI • PREX • Campus Dra. Josefina Demes (Floriano-PI)</span>
         </div>
-      </a>
-      <nav aria-label="Navegação principal">
+      </div>
+
+      <nav class="desktop-nav" aria-label="Menu principal">
         <ul>
-          <li><a href="#fundamentos">Lei 14.986/2024</a></li>
-          <li><a href="#matriz">Matriz Interseccional</a></li>
-          <li><a href="#praticas">Práticas (Eixos 4 e 7)</a></li>
-          <li><a href="#diagnostico">Autodiagnóstico</a></li>
-          <li><a href="#itinerarios">Itinerários & Divulgação</a></li>
-          <li><a href="#creditos">Créditos</a></li>
+          <li><button class="nav-link active" data-page="home" onclick="goToPage('home')">Início</button></li>
+          <li><button class="nav-link" data-page="fundamentos" onclick="goToPage('fundamentos')">Lei 14.986/2024</button></li>
+          <li><button class="nav-link" data-page="matriz" onclick="goToPage('matriz')">Matriz</button></li>
+          <li><button class="nav-link" data-page="praticas" onclick="goToPage('praticas')">Práticas</button></li>
+          <li><button class="nav-link" data-page="diagnostico" onclick="goToPage('diagnostico')">Autodiagnóstico</button></li>
+          <li><button class="nav-link" data-page="itinerarios" onclick="goToPage('itinerarios')">Itinerários & Sobre</button></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <div>
-        <span class="badge">Produto Educacional • Extensão UESPI</span>
-        <h1>Educação Não Sexista: Itinerários Rumo à Equidade</h1>
-        <p>
-          Guia Pedagógico Interativo em consonância com a <strong>Lei nº 14.986/2024</strong>. Um laboratório aberto de autoformação para professores em formação inicial das licenciaturas (com destaque para a Educação Física) e docentes da educação básica no Território Vales dos Rios Piauí e Itaueira.
-        </p>
-        <div class="hero-actions">
-          <a href="#praticas" class="btn btn-primary">Explorar Práticas Docentes</a>
-          <a href="#diagnostico" class="btn btn-outline">Fazer Autodiagnóstico</a>
+  <main>
+    <!-- PÁGINA 1: INÍCIO -->
+    <div id="page-home" class="page-view active">
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <span class="badge">Produto Educacional • Extensão UESPI</span>
+            <h1>Educação Não Sexista: Itinerários Rumo à Equidade</h1>
+            <p>
+              Guia Pedagógico Interativo em consonância com a <strong>Lei nº 14.986/2024</strong>. Um laboratório aberto de autoformação para professores em formação inicial das licenciaturas (com destaque para a Educação Física) e docentes da educação básica.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="goToPage('fundamentos')">Começar Trilha →</button>
+              <button class="btn btn-outline" onclick="goToPage('diagnostico')">Fazer Autodiagnóstico</button>
+            </div>
+          </div>
+          <div class="hero-card">
+            <h2>Por que este guia existe?</h2>
+            <ul>
+              <li>Apoiar a efetivação prática da Lei nº 14.986/2024 nos currículos escolares.</li>
+              <li>Responder ao cenário crítico de violência de gênero no Piauí por meio da educação preventiva.</li>
+              <li>Articular rigor teórico feminista e interseccional com o cotidiano da quadra e da sala de aula.</li>
+              <li>Valorizar os saberes do Território Vales dos Rios Piauí e Itaueira.</li>
+            </ul>
+          </div>
         </div>
-      </div>
-      <div class="hero-card">
-        <h2>Por que este guia existe?</h2>
-        <ul>
-          <li>Apoiar a efetivação prática da Lei nº 14.986/2024 nos currículos escolares.</li>
-          <li>Responder ao cenário crítico de violência de gênero no Piauí por meio da educação preventiva.</li>
-          <li>Articular rigor teórico feminista e interseccional com o cotidiano da quadra e da sala de aula.</li>
-          <li>Valorizar os saberes e resistências produzidos no interior do Piauí.</li>
-        </ul>
+      </section>
+
+      <div class="page-container">
+        <h2 class="app-grid-title">Escolha por onde navegar</h2>
+        <div class="app-menu-grid">
+          <button class="app-tile" onclick="goToPage('fundamentos')">
+            <div class="app-tile-icon tile-rose">⚖️</div>
+            <strong>1. Lei nº 14.986/2024 & Base</strong>
+            <span>Entenda a obrigatoriedade legal e os conceitos-chave de bell hooks para a escola.</span>
+            <span class="app-tile-arrow">Abrir página →</span>
+          </button>
+
+          <button class="app-tile" onclick="goToPage('matriz')">
+            <div class="app-tile-icon tile-purple">🧩</div>
+            <strong>2. Matriz Interseccional</strong>
+            <span>Painel interativo (Ina Kerner) cruzando racismo e sexismo na escola e na quadra.</span>
+            <span class="app-tile-arrow">Abrir página →</span>
+          </button>
+
+          <button class="app-tile" onclick="goToPage('praticas')">
+            <div class="app-tile-icon tile-navy">📚</div>
+            <strong>3. Práticas Docentes (Eixos 4 e 7)</strong>
+            <span>Planos de aula filtráveis por área, critérios de análise crítica e botão de PDF.</span>
+            <span class="app-tile-arrow">Abrir página →</span>
+          </button>
+
+          <button class="app-tile" onclick="goToPage('diagnostico')">
+            <div class="app-tile-icon tile-rose">✅</div>
+            <strong>4. Autodiagnóstico Docente</strong>
+            <span>Checklist interativo para avaliar sua prática em sala e na quadra com retorno imediato.</span>
+            <span class="app-tile-arrow">Abrir página →</span>
+          </button>
+
+          <button class="app-tile" onclick="goToPage('itinerarios')">
+            <div class="app-tile-icon tile-purple">📌</div>
+            <strong>5. Itinerários, Divulgação & Créditos</strong>
+            <span>Roteiros replicáveis, ações regionais (Item 12), equipe UESPI, referências e licença.</span>
+            <span class="app-tile-arrow">Abrir página →</span>
+          </button>
+        </div>
       </div>
     </div>
-  </section>
 
-  <main id="conteudo">
-    <!-- SEÇÃO 1: FUNDAMENTOS E LEI -->
-    <section id="fundamentos">
-      <div class="section-header">
-        <span class="eyebrow">Seção 1 • Base Legal e Teórica</span>
-        <h2>Fundamentos da Educação Não Sexista e a Lei nº 14.986/2024</h2>
-        <p>
-          A educação não sexista reconhece, combate e supera as assimetrias de poder entre os gêneros, promovendo equidade e valorizando saberes historicamente subalternizados.
-        </p>
+    <!-- PÁGINA 2: FUNDAMENTOS E LEI -->
+    <div id="page-fundamentos" class="page-view">
+      <div class="page-container">
+        <div class="section-header">
+          <span class="eyebrow">Página 1 de 5 • Base Legal e Teórica</span>
+          <h2>Fundamentos da Educação Não Sexista e a Lei nº 14.986/2024</h2>
+          <p>
+            A educação não sexista reconhece, combate e supera as assimetrias de poder entre os gêneros, promovendo equidade e valorizando saberes historicamente subalternizados.
+          </p>
+        </div>
+
+        <div class="law-box">
+          <h3>O que determina a Lei nº 14.986, de 25 de setembro de 2024?</h3>
+          <p>
+            A lei estabelece a <strong>obrigatoriedade da inclusão, nos conteúdos curriculares do Ensino Fundamental e Médio, de abordagens fundamentadas nas experiências e perspectivas femininas</strong>, resgatando as contribuições, vivências e conquistas das mulheres nas diversas áreas do conhecimento. Mais do que um anexo temático, trata-se de revisar o currículo e as práticas cotidianas da escola.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <span class="tag tag-rose">bell hooks (2018)</span>
+              <h3>Feminismo não é "anti-homem"</h3>
+              <p>
+                bell hooks define o feminismo como um movimento para acabar com o sexismo, a exploração sexista e a opressão. O problema não são os homens individualmente, mas o patriarcado — sistema que todos nós, mulheres e homens, fomos socializados para reproduzir até desenvolvermos consciência crítica.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag tag-purple">bell hooks (2018)</span>
+              <h3>Educação acessível e antielitista</h3>
+              <p>
+                Quando a teoria fica presa ao jargão acadêmico, ela perde força transformadora. Uma educação feminista para a consciência crítica precisa chegar ao chão da escola, às famílias e aos jovens por meio de linguagem clara, dialógica e conectada à vida real.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag tag-navy">Corpo e Masculinidades</span>
+              <h3>Quadra, corpo e não violência</h3>
+              <p>
+                Na Educação Física, o patriarcado se manifesta nos padrões rígidos de beleza, na divisão sexista de esportes e na socialização de meninos para a agressividade. Educar para a equidade exige promover autoestima corporal, cooperação e masculinidades não violentas.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="page-pager">
+          <button class="btn btn-soft" onclick="goToPage('home')">← Início</button>
+          <button class="btn btn-primary" onclick="goToPage('matriz')">Próxima: Matriz →</button>
+        </div>
       </div>
+    </div>
 
-      <div class="law-box">
-        <h3>O que determina a Lei nº 14.986, de 25 de setembro de 2024?</h3>
-        <p>
-          A lei estabelece a <strong>obrigatoriedade da inclusão, nos conteúdos curriculares do Ensino Fundamental e Médio, de abordagens fundamentadas nas experiências e perspectivas femininas</strong>, resgatando as contribuições, vivências e conquistas das mulheres nas diversas áreas do conhecimento. Mais do que um anexo temático, trata-se de revisar o currículo e as práticas cotidianas da escola.
-        </p>
+    <!-- PÁGINA 3: MATRIZ INTERSECCIONAL -->
+    <div id="page-matriz" class="page-view">
+      <div class="page-container">
+        <div class="section-header">
+          <span class="eyebrow">Página 2 de 5 • Painel Interativo (Ina Kerner, 2012)</span>
+          <h2>Matriz Interseccional: Racismo e Sexismo na Escola</h2>
+          <p>
+            Ina Kerner propõe analisar o racismo e o sexismo em quatro modos de relação (<strong>semelhanças, diferenças, ligações e intersecções</strong>) atravessados por três dimensões de poder. Toque nas abas abaixo:
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" onclick="openTab(event, 'epistemica')">1. Epistêmica</button>
+          <button class="tab-btn" onclick="openTab(event, 'institucional')">2. Institucional</button>
+          <button class="tab-btn" onclick="openTab(event, 'pessoal')">3. Pessoal</button>
+        </div>
+
+        <div id="epistemica" class="tab-panel active">
+          <h3>Dimensão Epistêmica (Saberes, Discursos, Símbolos e Imagens)</h3>
+          <p style="font-size: 0.92rem; color: var(--muted);">Refere-se ao que é considerado "natural", "verdadeiro" ou "digno de ser ensinado" no currículo e na cultura escolar.</p>
+          <div class="matrix-grid">
+            <div class="matrix-item">
+              <strong>Na Escola / Currículo</strong>
+              Apagamento de cientistas, escritoras e pensadoras mulheres (especialmente negras e indígenas) nos livros didáticos, tratando o sujeito masculino branco como norma universal.
+            </div>
+            <div class="matrix-item">
+              <strong>Na Educação Física</strong>
+              Mitos biologizantes de que "futebol e força são de meninos" e "dança e flexibilidade são de meninas", naturalizando desigualdades históricas de acesso à cultura corporal.
+            </div>
+            <div class="matrix-item">
+              <strong>Intervenção (Lei 14.986/2024)</strong>
+              Visibilizar atletas, pesquisadoras e mestras da cultura popular piauiense e brasileira, questionando estereótipos de gênero racializados.
+            </div>
+          </div>
+        </div>
+
+        <div id="institucional" class="tab-panel">
+          <h3>Dimensão Institucional (Regras, Espaços e Estruturas)</h3>
+          <p style="font-size: 0.92rem; color: var(--muted);">Diz respeito aos arranjos organizacionais da escola que produzem hierarquias e exclusões estruturais.</p>
+          <div class="matrix-grid">
+            <div class="matrix-item">
+              <strong>Na Escola / Gestão</strong>
+              Regras de vestimenta que policiam apenas o corpo das alunas, falta de protocolos contra o assédio e invisibilidade da pauta de equidade nos projetos político-pedagógicos.
+            </div>
+            <div class="matrix-item">
+              <strong>Na Educação Física</strong>
+              Separação obrigatória de turmas por sexo, destinação do centro da quadra aos meninos enquanto meninas ficam nas margens, e campeonatos escolares sem equidade de visibilidade.
+            </div>
+            <div class="matrix-item">
+              <strong>Intervenção (Lei 14.986/2024)</strong>
+              Reorganizar tempos e espaços da quadra de forma mista e cooperativa, garantindo participação equitativa em jogos, esportes e festivais.
+            </div>
+          </div>
+        </div>
+
+        <div id="pessoal" class="tab-panel">
+          <h3>Dimensão Pessoal (Identidades, Atitudes e Interações)</h3>
+          <p style="font-size: 0.92rem; color: var(--muted);">Abrange subjetividades, posicionamentos individuais, piadas cotidianas e formas de relacionamento entre docentes e estudantes.</p>
+          <div class="matrix-grid">
+            <div class="matrix-item">
+              <strong>Na Escola / Convivência</strong>
+              Sexismo internalizado, humilhações dirigidas a meninos que não seguem a masculinidade agressiva e sobrecarga emocional imposta às meninas.
+            </div>
+            <div class="matrix-item">
+              <strong>Na Educação Física</strong>
+              Expressões como "chutar igual menina", exclusão de alunas nos passes durante jogos coletivos e comentários sobre o corpo ou aparência das estudantes.
+            </div>
+            <div class="matrix-item">
+              <strong>Intervenção (Lei 14.986/2024)</strong>
+              Mediar conflitos em roda de conversa, desconstruir apelidos sexistas/racistas no momento em que ocorrem e fomentar o respeito mútuo.
+            </div>
+          </div>
+        </div>
+
+        <div class="page-pager">
+          <button class="btn btn-soft" onclick="goToPage('fundamentos')">← Base Legal</button>
+          <button class="btn btn-primary" onclick="goToPage('praticas')">Próxima: Práticas →</button>
+        </div>
       </div>
+    </div>
 
-      <div class="grid-3">
-        <article class="card">
-          <div>
-            <span class="tag tag-rose">bell hooks (2018)</span>
-            <h3>Feminismo não é "anti-homem"</h3>
+    <!-- PÁGINA 4: PRÁTICAS DOCENTES (EIXOS 4 E 7) -->
+    <div id="page-praticas" class="page-view">
+      <div class="page-container">
+        <div class="section-header">
+          <span class="eyebrow">Página 3 de 5 • Ações Realizadas (Eixos 4 e 7)</span>
+          <h2>Práticas Docentes Não Sexistas & Análise Crítica</h2>
+          <p>
+            Planos de aula, sequências didáticas interdisciplinares e critérios de análise crítica desenvolvidos na mediação do projeto. Filtre por área ou imprima em PDF.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-group">
+            <button class="filter-btn active" onclick="filterPlans('todos', this)">Todas</button>
+            <button class="filter-btn" onclick="filterPlans('ef', this)">Educação Física</button>
+            <button class="filter-btn" onclick="filterPlans('inter', this)">Interdisciplinar</button>
+            <button class="filter-btn" onclick="filterPlans('humanas', this)">Humanas</button>
+          </div>
+          <button class="btn btn-secondary" onclick="window.print()">🖨️ Imprimir / PDF</button>
+        </div>
+
+        <div class="grid-2">
+          <article class="card plan-card" data-area="ef">
+            <div>
+              <span class="tag tag-rose">Educação Física • Fund. II / Médio</span>
+              <h3>Quadra Compartilhada: Desconstruindo Estereótipos nos Esportes Coletivos</h3>
+              <p>Sequência didática voltada à problematização da ocupação desigual da quadra e à criação de regras inclusivas em jogos mistos.</p>
+              <div class="plan-details">
+                <p><strong>Objetivo:</strong> Garantir participação equitativa de meninas e meninos no futsal/handebol, discutindo a história da proibição do futebol feminino no Brasil.</p>
+                <p><strong>Articulação Lei 14.986/2024:</strong> Resgate das trajetórias de mulheres atletas brasileiras e piauienses.</p>
+                <p><strong>Avaliação:</strong> Roda de conversa reflexiva sobre cooperação e respeito corporal.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card plan-card" data-area="ef">
+            <div>
+              <span class="tag tag-rose">Educação Física • Ensino Médio</span>
+              <h3>Corpo, Mídia e Padrões de Beleza: Uma Leitura Crítica</h3>
+              <p>Oficina prática e teórica inspirada em bell hooks sobre como a indústria estética e as redes sociais moldam a relação de jovens com o próprio corpo.</p>
+              <div class="plan-details">
+                <p><strong>Objetivo:</strong> Analisar criticamente discursos midiáticos sobre magreza, hipermasculinidade e saúde nas práticas corporais.</p>
+                <p><strong>Articulação Teórica:</strong> bell hooks (cap. "Beleza por dentro e por fora") e práticas corporais de autocuidado.</p>
+                <p><strong>Avaliação:</strong> Produção de cartazes ou murais de afirmação da diversidade corporal.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card plan-card" data-area="inter">
+            <div>
+              <span class="tag tag-purple">Interdisciplinar • Todas as Licenciaturas</span>
+              <h3>Mulheres que Transformam o Território: Saberes do Piauí</h3>
+              <p>Sequência interdisciplinar conectando Educação Física, Geografia, História e Letras para mapear contribuições femininas locais.</p>
+              <div class="plan-details">
+                <p><strong>Objetivo:</strong> Identificar e documentar lideranças comunitárias, artistas, esportistas e educadoras de Floriano e do Território Vales dos Rios Piauí e Itaueira.</p>
+                <p><strong>Articulação Teórica:</strong> Catherine Walsh (pedagogias decoloniais) e Lélia Gonzalez (protagonismo de mulheres negras).</p>
+                <p><strong>Avaliação:</strong> Socialização de perfis biográficos na escola.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card plan-card" data-area="humanas">
+            <div>
+              <span class="tag tag-navy">Ciências Humanas • Ensino Médio</span>
+              <h3>Cruzamentos entre Racismo e Sexismo no Cotidiano Escolar</h3>
+              <p>Estudo de caso orientado pela matriz de Ina Kerner para identificar e enfrentar microagressões no ambiente escolar.</p>
+              <div class="plan-details">
+                <p><strong>Objetivo:</strong> Compreender como gênero e raça se entrelaçam nas experiências escolares e construir pactos de convivência não violentos.</p>
+                <p><strong>Articulação Teórica:</strong> Ina Kerner (2012) e Guacira Lopes Louro (2014).</p>
+                <p><strong>Avaliação:</strong> Elaboração coletiva de uma Carta de Princípios Não Sexistas da turma.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="criteria-box">
+          <h3>Critérios de Análise Crítica e Socialização (Eixo 7)</h3>
+          <p style="margin-bottom: 0.55rem; font-size: 0.91rem;">
+            Na socialização e análise crítica dos materiais produzidos pelos professores em formação, as práticas foram avaliadas em quatro dimensões:
+          </p>
+          <ul>
+            <li><strong>Consonância Legal e Teórica:</strong> Alinhamento efetivo à Lei nº 14.986/2024 e superação de estereótipos de gênero.</li>
+            <li><strong>Interdisciplinaridade:</strong> Diálogo com outras áreas do conhecimento para além da disciplina de origem.</li>
+            <li><strong>Aplicabilidade Real:</strong> Viabilidade de execução com os recursos da escola pública básica.</li>
+            <li><strong>Potencial Emancipador:</strong> Estímulo ao protagonismo discente e ao combate à violência patriarcal.</li>
+          </ul>
+        </div>
+
+        <div class="page-pager">
+          <button class="btn btn-soft" onclick="goToPage('matriz')">← Matriz</button>
+          <button class="btn btn-primary" onclick="goToPage('diagnostico')">Próxima: Quiz →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PÁGINA 5: AUTODIAGNÓSTICO DOCENTE -->
+    <div id="page-diagnostico" class="page-view">
+      <div class="page-container">
+        <div class="section-header">
+          <span class="eyebrow">Página 4 de 5 • Ferramenta Autoformativa</span>
+          <h2>Autodiagnóstico Docente: Minha Prática é Não Sexista?</h2>
+          <p>
+            Marque as afirmações que já fazem parte da sua rotina (ou do seu planejamento de estágio) e toque em <strong>Ver Diagnóstico Formativo</strong>.
+          </p>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-item">
+            <input type="checkbox" id="q1" />
+            <label for="q1">Incluo autoras, cientistas, artistas ou atletas mulheres como referências centrais nas minhas aulas (Lei nº 14.986/2024).</label>
+          </div>
+          <div class="quiz-item">
+            <input type="checkbox" id="q2" />
+            <label for="q2">Organizo atividades, jogos e grupos de forma mista e cooperativa, evitando divisões rígidas entre "coisas de meninos" e "coisas de meninas".</label>
+          </div>
+          <div class="quiz-item">
+            <input type="checkbox" id="q3" />
+            <label for="q3">Intervenho pedagogicamente quando ocorrem piadas sexistas, racistas ou homofóbicas em sala ou na quadra, sem naturalizá-las como "brincadeira".</label>
+          </div>
+          <div class="quiz-item">
+            <input type="checkbox" id="q4" />
+            <label for="q4">Utilizo linguagem inclusiva e garanto que meninas e meninos tenham o mesmo tempo de fala, liderança e ocupação dos espaços escolares.</label>
+          </div>
+          <div class="quiz-item">
+            <input type="checkbox" id="q5" />
+            <label for="q5">Considero as intersecções entre gênero, raça, classe e território ao planejar atividades e avaliar o desempenho dos estudantes.</label>
+          </div>
+
+          <div style="margin-top: 1.2rem;">
+            <button class="btn btn-primary" onclick="avaliarDiagnostico()">Ver Diagnóstico Formativo</button>
+          </div>
+
+          <div id="quiz-result" class="quiz-result" aria-live="polite"></div>
+        </div>
+
+        <div class="page-pager">
+          <button class="btn btn-soft" onclick="goToPage('praticas')">← Práticas</button>
+          <button class="btn btn-primary" onclick="goToPage('itinerarios')">Próxima: Itinerários →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PÁGINA 6: ITINERÁRIOS, DIVULGAÇÃO E CRÉDITOS -->
+    <div id="page-itinerarios" class="page-view">
+      <div class="page-container">
+        <div class="section-header">
+          <span class="eyebrow">Página 5 de 5 • Continuidade, Memória & Créditos</span>
+          <h2>Itinerários Replicáveis, Divulgação & Sobre o Projeto</h2>
+          <p>
+            Roteiros metodológicos abertos para futuras turmas, registro das ações de divulgação regional (Item 12), equipe institucional e direitos autorais.
+          </p>
+        </div>
+
+        <h3 style="color: var(--navy); margin-bottom: 0.85rem;">Roteiros Replicáveis (Laboratório Aberto)</h3>
+        <details>
+          <summary>Roteiro 1: Mapeando Saberes e Resistências no Território</summary>
+          <p>Convide os estudantes a localizar, em um mapa simples (papel ou Google My Maps), espaços, coletivos e mulheres que marcaram a história do bairro ou município, construindo fichas curtas com foto e relato.</p>
+        </details>
+        <details>
+          <summary>Roteiro 2: Saberes em Voz Alta (Oficina de Podcast Escolar)</summary>
+          <p>Com apenas um celular e gravador de voz, organize episódios de 5 minutos em que estudantes entrevistam professoras, atletas ou lideranças locais sobre equidade de gênero e experiências femininas na educação.</p>
+        </details>
+        <details>
+          <summary>Roteiro 3: Corpos, Saberes e Resistências (Vídeos Curtos)</summary>
+          <p>Proponha a gravação de vídeos de até 60 segundos (usando celular e editores gratuitos) retratando práticas inclusivas na quadra ou desconstruindo mitos sobre gênero e esporte.</p>
+        </details>
+
+        <h3 style="color: var(--navy); margin: 1.8rem 0 0.85rem;">Ações de Divulgação Local e Regional (Item 12)</h3>
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <span class="tag tag-navy">Apresentação Pública / Mostra</span>
+              <h3>Mostra Pedagógica e Socialização – UESPI Floriano</h3>
+              <p>Apresentação dos resultados, planos de aula e debates sobre a Lei nº 14.986/2024 junto à comunidade acadêmica e licenciandos.</p>
+            </div>
+            <small style="color: var(--rose); font-weight: 700;">Local: Campus Dra. Josefina Demes – Floriano/PI</small>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag tag-purple">Roda de Conversa</span>
+              <h3>Diálogos sobre Educação Não Sexista na Formação Docente</h3>
+              <p>Espaço dialógico de escuta e troca de experiências entre professores em formação inicial e docentes da educação básica.</p>
+            </div>
+            <small style="color: var(--rose); font-weight: 700;">Território: Vales dos Rios Piauí e Itaueira</small>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag tag-rose">Difusão Digital</span>
+              <h3>Divulgação em Redes Institucionais e Acesso Aberto</h3>
+              <p>Publicação deste Guia Pedagógico Interativo em repositório aberto e formato instalável (PWA) para escolas e comunidade externa.</p>
+            </div>
+            <small style="color: var(--rose); font-weight: 700;">Formato: Web App (GitHub Pages)</small>
+          </article>
+        </div>
+
+        <!-- CRÉDITOS, REFERÊNCIAS E LICENÇA -->
+        <div class="credits-card">
+          <div class="credits-grid">
+            <div>
+              <h3>Vinculação Institucional</h3>
+              <p><strong>Universidade Estadual do Piauí (UESPI)</strong></p>
+              <p>Pró-Reitoria de Extensão, Assuntos Estudantis e Comunitários (PREX)</p>
+              <p>Campus Dra. Josefina Demes – Floriano-PI</p>
+              <p>Curso de Graduação em Educação Física</p>
+            </div>
+            <div>
+              <h3>Equipe do Projeto</h3>
+              <p><strong>Coordenação Geral:</strong> Profa. Ma. Leydiane Gleici Oliveira Medeiros (UESPI)</p>
+              <p><strong>Colaboração:</strong> Prof. Dr. Daniel César Menêses de Carvalho (UESPI)</p>
+              <p><strong>Projeto:</strong> Educação Não Sexista: Itinerários Rumo à Equidade, em Consonância com a Lei nº 14.986/2024</p>
+            </div>
+            <div>
+              <h3>Referências Principais</h3>
+              <ul>
+                <li>BRASIL. Lei nº 14.986, de 25 de setembro de 2024.</li>
+                <li>GONZALEZ, Lélia. <em>Por um feminismo afro-latino-americano</em>. Zahar, 2020.</li>
+                <li>hooks, bell. <em>Ensinando a transgredir</em>. WMF Martins Fontes, 2017.</li>
+                <li>hooks, bell. <em>O feminismo é para todo mundo</em>. Rosa dos Tempos, 2018.</li>
+                <li>KERNER, Ina. Tudo é interseccional? <em>Novos Estudos CEBRAP</em>, n. 93, 2012.</li>
+                <li>LOURO, Guacira Lopes. <em>Gênero, sexualidade e educação</em>. Vozes, 2014.</li>
+                <li>REDE DE OBSERVATÓRIOS DA SEGURANÇA. <em>Elas Vivem</em>. CESEC, 2024.</li>
+                <li>WALSH, Catherine (org.). <em>Pedagogías decoloniales</em>. Abya-Yala, 2013.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-legal">
+            <div class="cc-badge">LICENÇA CC BY-NC-ND 4.0</div>
             <p>
-              bell hooks define o feminismo como um movimento para acabar com o sexismo, a exploração sexista e a opressão. O problema não são os homens individualmente, mas o patriarcado — sistema que todos nós, mulheres e homens, fomos socializados para reproduzir até desenvolvermos consciência crítica.
+              © 2026 <strong>Leydiane Gleici Oliveira Medeiros</strong> &amp; <strong>Daniel César Menêses de Carvalho</strong>.
+              Este produto educacional, sua identidade visual e arquitetura digital estão licenciados sob
+              <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.pt_BR" target="_blank" rel="noopener noreferrer">
+                Creative Commons Atribuição-NãoComercial-SemDerivações 4.0 Internacional (CC BY-NC-ND 4.0)
+              </a>.
+            </p>
+            <p>
+              É permitido baixar e compartilhar este guia para fins educacionais com o devido crédito aos autores.
+              <strong>São proibidos o uso comercial e qualquer modificação, adaptação ou replicação alterada sem autorização prévia por escrito.</strong>
+            </p>
+            <p class="initiative-sign">
+              Solução Digital Educacional • Desenvolvido por Leydiane Medeiros &amp; Daniel Carvalho
             </p>
           </div>
-        </article>
-
-        <article class="card">
-          <div>
-            <span class="tag tag-purple">bell hooks (2018)</span>
-            <h3>Educação acessível e antielitista</h3>
-            <p>
-              Quando a teoria fica presa ao jargão acadêmico, ela perde força transformadora. Uma educação feminista para a consciência crítica precisa chegar ao chão da escola, às famílias e aos jovens por meio de linguagem clara, dialógica e conectada à vida real.
-            </p>
-          </div>
-        </article>
-
-        <article class="card">
-          <div>
-            <span class="tag tag-navy">Corpo e Masculinidades</span>
-            <h3>Quadra, corpo e não violência</h3>
-            <p>
-              Na Educação Física, o patriarcado se manifesta nos padrões rígidos de beleza, na divisão sexista de esportes e na socialização de meninos para a agressividade. Educar para a equidade exige promover autoestima corporal, cooperação e masculinidades não violentas.
-            </p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- SEÇÃO 2: MATRIZ INTERSECCIONAL (INA KERNER) -->
-    <section id="matriz">
-      <div class="section-header">
-        <span class="eyebrow">Seção 2 • Painel Interativo (Ina Kerner, 2012)</span>
-        <h2>Matriz Interseccional: Racismo e Sexismo na Escola</h2>
-        <p>
-          Ina Kerner propõe analisar o racismo e o sexismo em quatro modos de relação (<strong>semelhanças, diferenças, ligações e intersecções</strong>) atravessados por três dimensões de poder. Clique nas abas abaixo para explorar como isso aparece na escola e na Educação Física:
-        </p>
-      </div>
-
-      <div class="tabs" role="tablist" aria-label="Dimensões de poder segundo Ina Kerner">
-        <button class="tab-btn active" role="tab" aria-selected="true" onclick="openTab(event, 'epistemica')">1. Dimensão Epistêmica</button>
-        <button class="tab-btn" role="tab" aria-selected="false" onclick="openTab(event, 'institucional')">2. Dimensão Institucional</button>
-        <button class="tab-btn" role="tab" aria-selected="false" onclick="openTab(event, 'pessoal')">3. Dimensão Pessoal</button>
-      </div>
-
-      <div id="epistemica" class="tab-panel active" role="tabpanel">
-        <h3>Dimensão Epistêmica (Saberes, Discursos, Símbolos e Imagens)</h3>
-        <p>Refere-se ao que é considerado "natural", "verdadeiro" ou "digno de ser ensinado" no currículo e na cultura escolar.</p>
-        <div class="matrix-grid">
-          <div class="matrix-item">
-            <strong>Na Escola / Currículo</strong>
-            Apagamento de cientistas, escritoras e pensadoras mulheres (especialmente negras e indígenas) nos livros didáticos, tratando o sujeito masculino branco como norma universal.
-          </div>
-          <div class="matrix-item">
-            <strong>Na Educação Física</strong>
-            Mitos biologizantes de que "futebol e força são de meninos" e "dança e flexibilidade são de meninas", naturalizando desigualdades históricas de acesso à cultura corporal.
-          </div>
-          <div class="matrix-item">
-            <strong>Intervenção (Lei 14.986/2024)</strong>
-            Visibilizar atletas, pesquisadoras e mestras da cultura popular piauiense e brasileira, questionando estereótipos de gênero racializados.
-          </div>
-        </div>
-      </div>
-
-      <div id="institucional" class="tab-panel" role="tabpanel">
-        <h3>Dimensão Institucional (Regras, Espaços e Estruturas)</h3>
-        <p>Diz respeito aos arranjos organizacionais da escola que produzem hierarquias e exclusões estruturais.</p>
-        <div class="matrix-grid">
-          <div class="matrix-item">
-            <strong>Na Escola / Gestão</strong>
-            Regras de vestimenta que policiam apenas o corpo das alunas, falta de protocolos contra o assédio e invisibilidade da pauta de equidade nos projetos político-pedagógicos.
-          </div>
-          <div class="matrix-item">
-            <strong>Na Educação Física</strong>
-            Separação obrigatória de turmas por sexo, destinação do centro da quadra aos meninos enquanto meninas ficam nas margens, e campeonatos escolares sem equidade de visibilidade.
-          </div>
-          <div class="matrix-item">
-            <strong>Intervenção (Lei 14.986/2024)</strong>
-            Reorganizar tempos e espaços da quadra de forma mista e cooperativa, garantindo participação equitativa em jogos, esportes e festivais.
-          </div>
-        </div>
-      </div>
-
-      <div id="pessoal" class="tab-panel" role="tabpanel">
-        <h3>Dimensão Pessoal (Identidades, Atitudes e Interações)</h3>
-        <p>Abrange subjetividades, posicionamentos individuais, piadas cotidianas e formas de relacionamento entre docentes e estudantes.</p>
-        <div class="matrix-grid">
-          <div class="matrix-item">
-            <strong>Na Escola / Convivência</strong>
-            Sexismo internalizado, humilhações dirigidas a meninos que não seguem a masculinidade agressiva e sobrecarga emocional imposta às meninas.
-          </div>
-          <div class="matrix-item">
-            <strong>Na Educação Física</strong>
-            Expressões como "chutar igual menina", exclusão de alunas nos passes durante jogos coletivos e comentários sobre o corpo ou aparência das estudantes.
-          </div>
-          <div class="matrix-item">
-            <strong>Intervenção (Lei 14.986/2024)</strong>
-            Mediar conflitos em roda de conversa, desconstruir apelidos sexistas/racistas no momento em que ocorrem e fomentar o respeito mútuo.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEÇÃO 3: PRÁTICAS DOCENTES E ANÁLISE CRÍTICA (EIXOS 4 E 7) -->
-    <section id="praticas">
-      <div class="section-header">
-        <span class="eyebrow">Seção 3 • Ações Realizadas (Eixos 4 e 7)</span>
-        <h2>Práticas Docentes Não Sexistas & Análise Crítica</h2>
-        <p>
-          Sistematização dos planos de aula, sequências didáticas interdisciplinares e critérios de análise crítica desenvolvidos na mediação do projeto. Use os filtros por área ou imprima em PDF para levar à escola.
-        </p>
-      </div>
-
-      <div class="filter-bar">
-        <div class="filter-group" role="group" aria-label="Filtrar práticas por área">
-          <button class="filter-btn active" onclick="filterPlans('todos', this)">Todas as Áreas</button>
-          <button class="filter-btn" onclick="filterPlans('ef', this)">Educação Física</button>
-          <button class="filter-btn" onclick="filterPlans('inter', this)">Interdisciplinar</button>
-          <button class="filter-btn" onclick="filterPlans('humanas', this)">Ciências Humanas</button>
-        </div>
-        <button class="btn btn-secondary" onclick="window.print()">🖨️ Imprimir / Salvar em PDF</button>
-      </div>
-
-      <div class="grid-2">
-        <article class="card plan-card" data-area="ef">
-          <div>
-            <span class="tag tag-rose">Educação Física • Ensino Fundamental II / Médio</span>
-            <h3>Quadra Compartilhada: Desconstruindo Estereótipos nos Esportes Coletivos</h3>
-            <p>Sequência didática voltada à problematização da ocupação desigual da quadra e à criação de regras inclusivas em jogos mistos.</p>
-            <div class="plan-details">
-              <p><strong>Objetivo:</strong> Garantir participação equitativa de meninas e meninos no futsal/handebol, discutindo a história da proibição do futebol feminino no Brasil.</p>
-              <p><strong>Articulação Lei 14.986/2024:</strong> Resgate das trajetórias de mulheres atletas brasileiras e piauienses.</p>
-              <p><strong>Avaliação:</strong> Roda de conversa reflexiva sobre cooperação e respeito corporal.</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="card plan-card" data-area="ef">
-          <div>
-            <span class="tag tag-rose">Educação Física • Ensino Médio</span>
-            <h3>Corpo, Mídia e Padrões de Beleza: Uma Leitura Crítica</h3>
-            <p>Oficina prática e teórica inspirada em bell hooks sobre como a indústria estética e as redes sociais moldam a relação de jovens com o próprio corpo.</p>
-            <div class="plan-details">
-              <p><strong>Objetivo:</strong> Analisar criticamente discursos midiáticos sobre magreza, hipermasculinidade e saúde nas práticas corporais.</p>
-              <p><strong>Articulação Teórica:</strong> bell hooks (cap. "Beleza por dentro e por fora") e práticas corporais de autocuidado.</p>
-              <p><strong>Avaliação:</strong> Produção de cartazes ou murais de afirmação da diversidade corporal.</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="card plan-card" data-area="inter">
-          <div>
-            <span class="tag tag-purple">Interdisciplinar • Todas as Licenciaturas</span>
-            <h3>Mulheres que Transformam o Território: Saberes do Piauí</h3>
-            <p>Sequência interdisciplinar conectando Educação Física, Geografia, História e Letras para mapear contribuições femininas locais.</p>
-            <div class="plan-details">
-              <p><strong>Objetivo:</strong> Identificar e documentar lideranças comunitárias, artistas, esportistas e educadoras de Floriano e do Território Vales dos Rios Piauí e Itaueira.</p>
-              <p><strong>Articulação Teórica:</strong> Catherine Walsh (pedagogias decoloniais) e Lélia Gonzalez (protagonismo de mulheres negras).</p>
-              <p><strong>Avaliação:</strong> Socialização de perfis biográficos na escola.</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="card plan-card" data-area="humanas">
-          <div>
-            <span class="tag tag-navy">Ciências Humanas • Ensino Médio</span>
-            <h3>Cruzamentos entre Racismo e Sexismo no Cotidiano Escolar</h3>
-            <p>Estudo de caso orientado pela matriz de Ina Kerner para identificar e enfrentar microagressões no ambiente escolar.</p>
-            <div class="plan-details">
-              <p><strong>Objetivo:</strong> Compreender como gênero e raça se entrelaçam nas experiências escolares e construir pactos de convivência não violentos.</p>
-              <p><strong>Articulação Teórica:</strong> Ina Kerner (2012) e Guacira Lopes Louro (2014).</p>
-              <p><strong>Avaliação:</strong> Elaboração coletiva de uma Carta de Princípios Não Sexistas da turma.</p>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <div class="criteria-box">
-        <h3>Critérios de Análise Crítica e Socialização (Eixo 7)</h3>
-        <p style="margin-bottom: 0.6rem; font-size: 0.93rem;">
-          Na etapa de socialização e análise crítica dos materiais produzidos pelos professores em formação, as práticas foram avaliadas coletivamente a partir de quatro dimensões formativas:
-        </p>
-        <ul>
-          <li><strong>Consonância Legal e Teórica:</strong> Alinhamento efetivo à Lei nº 14.986/2024 e superação de visões estereotipadas de gênero.</li>
-          <li><strong>Interdisciplinaridade:</strong> Capacidade de dialogar com outras áreas do conhecimento para além da disciplina de origem.</li>
-          <li><strong>Aplicabilidade Real:</strong> Viabilidade de execução com os recursos disponíveis na escola pública básica.</li>
-          <li><strong>Potencial Emancipador:</strong> Estímulo ao protagonismo discente, à escuta crítica e ao combate à violência patriarcal.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- SEÇÃO 4: AUTODIAGNÓSTICO DOCENTE -->
-    <section id="diagnostico">
-      <div class="section-header">
-        <span class="eyebrow">Seção 4 • Ferramenta Autoformativa</span>
-        <h2>Autodiagnóstico Docente: Minha Prática é Não Sexista?</h2>
-        <p>
-          Marque as afirmações que já fazem parte da sua rotina (ou do seu planejamento de estágio) e clique em <strong>Ver Diagnóstico Formativo</strong> para receber recomendações imediatas.
-        </p>
-      </div>
-
-      <div class="quiz-box">
-        <div class="quiz-item">
-          <input type="checkbox" id="q1" />
-          <label for="q1">Incluo autoras, cientistas, artistas ou atletas mulheres como referências centrais nas minhas aulas (Lei nº 14.986/2024).</label>
-        </div>
-        <div class="quiz-item">
-          <input type="checkbox" id="q2" />
-          <label for="q2">Organizo atividades, jogos e grupos de forma mista e cooperativa, evitando divisões rígidas entre "coisas de meninos" e "coisas de meninas".</label>
-        </div>
-        <div class="quiz-item">
-          <input type="checkbox" id="q3" />
-          <label for="q3">Intervenho pedagogicamente quando ocorrem piadas sexistas, racistas ou homofóbicas em sala ou na quadra, sem naturalizá-las como "brincadeira".</label>
-        </div>
-        <div class="quiz-item">
-          <input type="checkbox" id="q4" />
-          <label for="q4">Utilizo linguagem inclusiva e garanto que meninas e meninos tenham o mesmo tempo de fala, liderança e ocupação dos espaços escolares.</label>
-        </div>
-        <div class="quiz-item">
-          <input type="checkbox" id="q5" />
-          <label for="q5">Considero as intersecções entre gênero, raça, classe e território ao planejar atividades e avaliar o desempenho dos estudantes.</label>
         </div>
 
-        <div style="margin-top: 1.2rem;">
-          <button class="btn btn-primary" onclick="avaliarDiagnostico()">Ver Diagnóstico Formativo</button>
+        <div class="page-pager">
+          <button class="btn btn-soft" onclick="goToPage('diagnostico')">← Quiz</button>
+          <button class="btn btn-secondary" onclick="goToPage('home')">🏠 Voltar ao Início</button>
         </div>
-
-        <div id="quiz-result" class="quiz-result" aria-live="polite"></div>
       </div>
-    </section>
-
-    <!-- SEÇÃO 5: ITINERÁRIOS ABERTOS E DIVULGAÇÃO (ITEM 12) -->
-    <section id="itinerarios">
-      <div class="section-header">
-        <span class="eyebrow">Seção 5 • Continuidade e Memória (Item 12)</span>
-        <h2>Itinerários Replicáveis & Divulgação Regional</h2>
-        <p>
-          Roteiros metodológicos abertos para que escolas e futuras turmas de licenciatura expandam o projeto, acompanhados do registro das ações de divulgação local e regional realizadas.
-        </p>
-      </div>
-
-      <h3 style="color: var(--navy); margin-bottom: 0.9rem;">Roteiros Replicáveis (Laboratório Aberto)</h3>
-      <details>
-        <summary>Roteiro 1: Mapeando Saberes e Resistências no Território</summary>
-        <p>Convide os estudantes a localizar, em um mapa simples (papel ou Google My Maps), espaços, coletivos e mulheres que marcaram a história do bairro ou município, construindo fichas curtas com foto e relato.</p>
-      </details>
-      <details>
-        <summary>Roteiro 2: Saberes em Voz Alta (Oficina de Podcast Escolar)</summary>
-        <p>Com apenas um celular e gravador de voz, organize episódios de 5 minutos em que estudantes entrevistam professoras, atletas ou lideranças locais sobre equidade de gênero e experiências femininas na educação.</p>
-      </details>
-      <details>
-        <summary>Roteiro 3: Corpos, Saberes e Resistências (Vídeos Curtos)</summary>
-        <p>Proponha a gravação de vídeos de até 60 segundos (usando celular e editores gratuitos) retratando práticas inclusivas na quadra ou desconstruindo mitos sobre gênero e esporte.</p>
-      </details>
-
-      <h3 style="color: var(--navy); margin: 2rem 0 0.9rem;">Ações de Divulgação Local e Regional (Item 12)</h3>
-      <div class="grid-3">
-        <article class="card">
-          <div>
-            <span class="tag tag-navy">Apresentação Pública / Mostra</span>
-            <h3>Mostra Pedagógica e Socialização – UESPI Floriano</h3>
-            <p>Apresentação dos resultados, planos de aula e debates sobre a Lei nº 14.986/2024 junto à comunidade acadêmica e licenciandos.</p>
-          </div>
-          <small style="color: var(--rose); font-weight: 700;">Local: Campus Dra. Josefina Demes – Floriano/PI</small>
-        </article>
-
-        <article class="card">
-          <div>
-            <span class="tag tag-purple">Roda de Conversa</span>
-            <h3>Diálogos sobre Educação Não Sexista na Formação Docente</h3>
-            <p>Espaço dialógico de escuta e troca de experiências entre professores em formação inicial e docentes da educação básica.</p>
-          </div>
-          <small style="color: var(--rose); font-weight: 700;">Território: Vales dos Rios Piauí e Itaueira</small>
-        </article>
-
-        <article class="card">
-          <div>
-            <span class="tag tag-rose">Difusão Digital</span>
-            <h3>Divulgação em Redes Institucionais e Acesso Aberto</h3>
-            <p>Publicação deste Guia Pedagógico Interativo em repositório aberto para acesso gratuito por escolas, licenciandos e comunidade externa.</p>
-          </div>
-          <small style="color: var(--rose); font-weight: 700;">Formato: Web Interativa (GitHub Pages)</small>
-        </article>
-      </div>
-    </section>
+    </div>
   </main>
 
-  <footer id="creditos">
-    <div class="footer-inner">
-      <div>
-        <h3>Vinculação Institucional</h3>
-        <p><strong>Universidade Estadual do Piauí (UESPI)</strong></p>
-        <p>Pró-Reitoria de Extensão, Assuntos Estudantis e Comunitários (PREX)</p>
-        <p>Campus Dra. Josefina Demes – Floriano-PI</p>
-        <p>Curso de Graduação em Educação Física</p>
-      </div>
-      <div>
-        <h3>Equipe do Projeto</h3>
-        <p><strong>Coordenação Geral:</strong> Profa. Ma. Leydiane Gleici Oliveira Medeiros (UESPI)</p>
-        <p><strong>Colaboração:</strong> Prof. Dr. Daniel César Menêses de Carvalho (UESPI)</p>
-        <p><strong>Projeto:</strong> Educação Não Sexista: Itinerários Rumo à Equidade, em Consonância com a Lei nº 14.986/2024</p>
-      </div>
-      <div>
-        <h3>Referências Principais</h3>
-        <ul>
-          <li>BRASIL. Lei nº 14.986, de 25 de setembro de 2024.</li>
-          <li>GONZALEZ, Lélia. <em>Por um feminismo afro-latino-americano</em>. Zahar, 2020.</li>
-          <li>hooks, bell. <em>Ensinando a transgredir</em>. WMF Martins Fontes, 2017.</li>
-          <li>hooks, bell. <em>O feminismo é para todo mundo</em>. Rosa dos Tempos, 2018.</li>
-          <li>KERNER, Ina. Tudo é interseccional? <em>Novos Estudos CEBRAP</em>, n. 93, 2012.</li>
-          <li>LOURO, Guacira Lopes. <em>Gênero, sexualidade e educação</em>. Vozes, 2014.</li>
-          <li>REDE DE OBSERVATÓRIOS DA SEGURANÇA. <em>Elas Vivem</em>. CESEC, 2024.</li>
-          <li>WALSH, Catherine (org.). <em>Pedagogías decoloniales</em>. Abya-Yala, 2013.</li>
-        </ul>
-      </div>
-    </div>
-  </footer>
+  <!-- BARRA DE NAVEGAÇÃO INFERIOR (CELULAR / APP) -->
+  <nav class="bottom-nav" aria-label="Navegação do aplicativo">
+    <button class="nav-link active" data-page="home" onclick="goToPage('home')">
+      <span class="nav-ico">🏠</span>
+      <span>Início</span>
+    </button>
+    <button class="nav-link" data-page="fundamentos" onclick="goToPage('fundamentos')">
+      <span class="nav-ico">⚖️</span>
+      <span>Base</span>
+    </button>
+    <button class="nav-link" data-page="matriz" onclick="goToPage('matriz')">
+      <span class="nav-ico">🧩</span>
+      <span>Matriz</span>
+    </button>
+    <button class="nav-link" data-page="praticas" onclick="goToPage('praticas')">
+      <span class="nav-ico">📚</span>
+      <span>Práticas</span>
+    </button>
+    <button class="nav-link" data-page="diagnostico" onclick="goToPage('diagnostico')">
+      <span class="nav-ico">✅</span>
+      <span>Quiz</span>
+    </button>
+    <button class="nav-link" data-page="itinerarios" onclick="goToPage('itinerarios')">
+      <span class="nav-ico">📌</span>
+      <span>Mais</span>
+    </button>
+  </nav>
 
   <script>
-    function openTab(evt, tabId) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
+    // Navegação entre páginas (App + Site)
+    function goToPage(pageId) {
+      document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
       });
-      document.getElementById(tabId).classList.add('active');
-      evt.currentTarget.classList.add('active');
-      evt.currentTarget.setAttribute('aria-selected', 'true');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // Abas da Matriz Interseccional
+    function openTab(evt, tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+
+    // Filtro de práticas do Eixo 4
     function filterPlans(area, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -1041,6 +1295,7 @@
       });
     }
 
+    // Autodiagnóstico Docente
     function avaliarDiagnostico() {
       const total = document.querySelectorAll('.quiz-box input[type="checkbox"]').length;
       const marcados = document.querySelectorAll('.quiz-box input[type="checkbox"]:checked').length;
@@ -1050,15 +1305,15 @@
       if (marcados <= 1) {
         box.style.background = '#FBEFF4';
         box.style.borderLeft = '5px solid #B04C72';
-        box.innerHTML = `<strong>Resultado (${marcados}/${total}): Ponto de Partida.</strong><br>Este é um ótimo momento para iniciar a revisão do seu planejamento! Comece pela <em>Seção 1</em> para conhecer a Lei nº 14.986/2024 e escolha um dos planos da <em>Seção 3</em> para testar em sua próxima aula.`;
+        box.innerHTML = `<strong>Resultado (${marcados}/${total}): Ponto de Partida.</strong><br>Este é um ótimo momento para iniciar a revisão do seu planejamento! Visite a aba <em>Base</em> para conhecer a Lei nº 14.986/2024 e escolha um plano na aba <em>Práticas</em>.`;
       } else if (marcados <= 3) {
         box.style.background = '#F4EEFD';
         box.style.borderLeft = '5px solid #7E4CE0';
-        box.innerHTML = `<strong>Resultado (${marcados}/${total}): Prática em Construção.</strong><br>Você já adota iniciativas importantes rumo à equidade. Explore a <em>Matriz Interseccional (Seção 2)</em> para aprofundar o olhar sobre como racismo e sexismo se cruzam no espaço escolar.`;
+        box.innerHTML = `<strong>Resultado (${marcados}/${total}): Prática em Construção.</strong><br>Você já adota iniciativas importantes rumo à equidade. Explore a aba <em>Matriz</em> para aprofundar o olhar sobre como racismo e sexismo se cruzam no espaço escolar.`;
       } else {
         box.style.background = '#E8EAF8';
         box.style.borderLeft = '5px solid #0B0F7A';
-        box.innerHTML = `<strong>Resultado (${marcados}/${total}): Prática Comprometida com a Equidade.</strong><br>Excelente! Sua atuação já dialoga fortemente com uma educação não sexista e emancipadora. Utilize os <em>Itinerários Replicáveis (Seção 5)</em> para multiplicar essas práticas com colegas e estudantes.`;
+        box.innerHTML = `<strong>Resultado (${marcados}/${total}): Prática Comprometida com a Equidade.</strong><br>Excelente! Sua atuação já dialoga fortemente com uma educação não sexista e emancipadora. Utilize os roteiros da aba <em>Mais</em> para multiplicar essas práticas.`;
       }
     }
 
