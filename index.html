@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Guia Pedagógico Interativo | Educação Não Sexista – UESPI</title>
   <meta name="description" content="Guia Pedagógico Interativo do projeto Educação Não Sexista: Itinerários Rumo à Equidade, em Consonância com a Lei nº 14.986/2024 (UESPI - Floriano/PI)." />
+  <meta name="theme-color" content="#0B0F7A" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <style>
     :root {
       --navy: #0B0F7A;
@@ -1056,6 +1060,13 @@
         box.style.borderLeft = '5px solid #0B0F7A';
         box.innerHTML = `<strong>Resultado (${marcados}/${total}): Prática Comprometida com a Equidade.</strong><br>Excelente! Sua atuação já dialoga fortemente com uma educação não sexista e emancipadora. Utilize os <em>Itinerários Replicáveis (Seção 5)</em> para multiplicar essas práticas com colegas e estudantes.`;
       }
+    }
+
+    // Registra o Service Worker para funcionar como aplicativo instalável e offline
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
   </script>
 </body>
